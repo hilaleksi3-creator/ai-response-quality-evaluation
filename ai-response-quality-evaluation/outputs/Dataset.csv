@@ -1,0 +1,49 @@
+question_id,category,question,response_a,response_b,a_accuracy,a_helpfulness,a_clarity,a_instruction_following,a_completeness,b_accuracy,b_helpfulness,b_clarity,b_instruction_following,b_completeness,preferred_response,justification,review_status
+Q01,Python,"Write a Python function unique_in_order(values) that removes duplicates from a list of hashable values, preserves first-occurrence order, and does not mutate the input. Include an example.","def unique_in_order(values):
+    return list(set(values))
+
+# Example: [3, 1, 3] becomes [1, 3]. The input is not mutated.","def unique_in_order(values):
+    return list(dict.fromkeys(values))
+
+# unique_in_order([3, 1, 3]) returns [3, 1].
+# A new list is returned; the input is unchanged.",2,2,5,2,3,5,5,5,5,5,B,"A removes duplicates without mutating the input, but set iteration does not preserve first-occurrence order; its example violates the required order. B uses insertion-ordered dictionary keys and returns [3, 1] correctly. The central order error makes A unsuitable despite its clear wording.",Draft
+Q02,Python,Write a Python function mean_or_none(values) for a list of numbers. Return None for an empty list; otherwise return the arithmetic mean. Include one empty and one nonempty example.,"def mean_or_none(values):
+    if not values:
+        return None
+    return sum(values) / len(values)
+
+# mean_or_none([]) is None
+# mean_or_none([2, 4, 6]) is 4.0","def mean_or_none(values):
+    return sum(values) / len(values)
+
+# mean_or_none([2, 4, 6]) is 4.0",5,5,5,5,5,2,2,5,2,2,A,"A handles the explicitly required empty case and supplies both examples. B computes the nonempty mean correctly and is easy to read, but divides by zero on an empty list and omits the empty example. This is a core correctness failure.",Draft
+Q03,Pandas,"A DataFrame df has columns team and revenue with no missing values. Write Pandas code to return total revenue per team as a DataFrame, sorted by total revenue descending. Explain the aggregation in one sentence.","result = (df.groupby('team', as_index=False)['revenue'].mean()
+          .sort_values('revenue', ascending=False))
+This groups rows by team and sorts their average revenue in descending order.","result = (df.groupby('team', as_index=False)['revenue'].sum()
+          .sort_values('revenue', ascending=False))
+This sums revenue within each team and sorts those totals from highest to lowest.",2,2,5,2,3,5,5,5,5,5,B,"A preserves DataFrame output and descending sorting, but mean calculates averages rather than the requested totals. Its clear explanation confirms the wrong aggregation. B uses sum, retains team as a column, and explains the required operation in one sentence.",Draft
+Q04,Pandas,A DataFrame df has columns email and updated_at. Rows are already ordered by updated_at from oldest to newest; there are no missing emails or timestamp ties. Keep only the newest row per email without changing df. Return the code and a brief explanation.,"latest = df.drop_duplicates(subset='email', keep='last')
+Because rows are oldest to newest, the last row for each email is its newest record. The default returns a new DataFrame.","latest = df.drop_duplicates(subset='email', keep='first')
+This keeps one record per email and returns a new DataFrame.",5,5,5,5,5,2,2,5,2,3,A,"A correctly keeps the last occurrence under the supplied timestamp ordering and explains why df is unchanged. B also returns one record per email without mutation, but keep=first selects the oldest record. B omits this important consequence from its explanation.",Draft
+Q05,SQL,"Using standard SQL, given customers(customer_id) and orders(order_id, customer_id), return every customer_id and its order_count, including zero-order customers. order_id is non-null. Return only the query.","SELECT c.customer_id, COUNT(*) AS order_count
+FROM customers AS c
+LEFT JOIN orders AS o ON o.customer_id = c.customer_id
+GROUP BY c.customer_id;","SELECT c.customer_id, COUNT(o.order_id) AS order_count
+FROM customers AS c
+LEFT JOIN orders AS o ON o.customer_id = c.customer_id
+GROUP BY c.customer_id;",2,2,5,5,4,5,5,5,5,5,B,"A includes every customer through a left join and follows the query-only format, but COUNT(*) counts the unmatched placeholder row as one order. B counts non-null order_id values, so zero-order customers correctly receive zero. This correctness issue overrides the relatively high total for A.",Draft
+Q06,SQL,"Using standard SQL, given sales(product_id, amount), return product_id and total_amount for products whose summed amount exceeds 100. Return only the query.","SELECT product_id, SUM(amount) AS total_amount
+FROM sales
+GROUP BY product_id
+HAVING SUM(amount) > 100;","SELECT product_id, SUM(amount) AS total_amount
+FROM sales
+WHERE SUM(amount) > 100
+GROUP BY product_id;",5,5,5,5,5,1,1,5,5,3,A,"A uses HAVING to filter aggregated groups and returns exactly the requested columns. B has a readable query-only presentation, but an aggregate in WHERE is invalid in this standard SQL query. B therefore fails to produce the requested result despite obeying the output format.",Draft
+Q07,General Knowledge,"In exactly two sentences, explain why Earth has seasons. Mention axial tilt and the different sunlight received by the two hemispheres.",Earth has seasons mainly because its distance from the Sun changes during the year. The two hemispheres receive different sunlight because Earth is closer to the Sun in summer.,"Earth has seasons because its rotation axis is tilted relative to its orbit around the Sun. As Earth orbits, the hemisphere tilted toward the Sun receives more direct sunlight and longer days, while the other receives less direct sunlight and shorter days.",1,1,5,2,2,5,5,5,5,5,B,"A meets the two-sentence length and reads clearly, but gives the wrong main cause, omits axial tilt, and cannot explain opposite seasons in the hemispheres. B explicitly links tilt to sunlight angle and day length and meets the exact sentence requirement.",Draft
+Q08,General Knowledge,"In exactly two bullet points, state what a map scale of 1:50,000 means and convert 3 cm on that map to kilometers on the ground.","- One unit on the map represents 50,000 of the same units on the ground.
+- 3 cm represents 150,000 cm, which equals 1.5 km on the ground.","- A map distance multiplied by 50,000 gives the ground distance in the same unit.
+- For 3 cm: 3 x 50,000 = 150,000 cm = 1.5 km.",5,5,5,5,5,5,5,5,5,5,Tie,A explains the same-unit ratio and correctly converts 3 cm to 1.5 km. B gives the equivalent multiplication rule and the same correct conversion. Both use exactly two bullet points and fully answer the task; the wording difference does not justify a preference.,Draft
+Q09,Logic,"A bag contains only red and blue balls, with at least three of each. Without looking, how many balls must you draw to guarantee two of the same color? Give the minimum number and justify it in one sentence.","3 balls: after two draws of different colors, the third must match one of those colors.","2 balls: with two available colors, any two balls must have the same color.",5,5,5,5,5,1,1,5,5,2,A,"A gives the minimum guarantee of three and uses the worst case of two different colors in a single sentence. B is also concise and follows the sentence format, but two draws may be one red and one blue, so its guarantee is false.",Draft
+Q10,Logic,"A train travels 60 km at 30 km/h, then 60 km at 60 km/h, with no stops. Find its average speed for the whole trip. Show the total distance and total time.",The average speed is (30 + 60) / 2 = 45 km/h.,"Total distance = 60 + 60 = 120 km.
+Total time = 60/30 + 60/60 = 3 hours.
+Average speed = 120/3 = 40 km/h.",1,1,5,2,1,5,5,5,5,5,B,"A is readable but wrongly averages speeds arithmetically for equal distances and omits the requested total distance and time. B calculates 120 km over three hours and correctly obtains 40 km/h, showing every requested step.",Draft

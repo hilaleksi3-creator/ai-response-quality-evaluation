@@ -1,0 +1,36 @@
+PROJECT TITLE
+AI Response Quality Evaluation: Rubric, Excel & PDF
+
+ROLE
+AI-assisted personal portfolio project and evaluation workflow
+
+PROJECT DESCRIPTION
+Personal portfolio project comparing 20 AI-generated synthetic responses across 10 questions in Python, Pandas, SQL, general knowledge, and logic. Uses a five-criterion rubric, 1-5 scores, A/B/Tie preferences, and evidence-based English justifications. Includes two AI-assisted draft review passes, validated CSV data, Excel summaries, a PDF report, and reproducible Python scripts. No real client work or real-model benchmark is claimed; independent human review is pending.
+
+SUGGESTED SKILLS (select up to five available matching tags)
+Python
+Data Analysis
+Data Annotation
+Microsoft Excel
+Quality Assurance
+
+TECHNOLOGIES USED
+Python, pandas, SQL examples, openpyxl, ReportLab, pytest, CSV, Excel, PDF.
+
+PROPOSAL WORK-SAMPLE INTRODUCTION
+I've attached a personal portfolio sample showing a structured response-quality evaluation workflow. It includes a five-criterion rubric, English justifications, validated data, and Excel/PDF outputs. The questions and responses are AI-generated synthetic examples, and the two draft evaluation passes are AI-assisted. The source package is available for technical review.
+
+HOW TO USE THE FILES
+Portfolio: use Portfolio_Cover.png as the cover and Project_Report.pdf as supporting project content. Copy the title, role, description, and skill tags above into the relevant fields.
+Job application: attach Project_Report.pdf and, when relevant to the job, Evaluation_Results.xlsx. Dataset.csv provides the question/response data. Complete_Project.zip is the source-code handoff for clients who request runnable files; it is not the cover image.
+This text file supplies copy for the form; it usually does not need to be attached itself.
+
+DISCLOSURE
+Personal portfolio exercise with AI-generated synthetic questions and responses. Implementation and draft judgments were prepared with AI assistance. No customer engagement, performance improvement, independent human evaluation, or real-model ranking is represented. Draft status is retained.
+
+FIELD LENGTHS
+Title: 51 characters. Role: 62 characters. Description: 475 characters.
+
+PLATFORM REFERENCE (checked 30 November 2026)
+https://support.upwork.com/hc/en-us/articles/360016144974-How-to-enhance-your-freelancer-profile
+The official help page lists a 70-character title, 100-character role, 600-character description, and up to five skill tags. The included cover is within its documented image dimensions. Preview the portfolio before publishing.

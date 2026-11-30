@@ -1,0 +1,37 @@
+{
+  "accuracy": [
+    "Central claims, code, or reasoning are wrong; the answer cannot solve the task.",
+    "A major error makes an essential part of the answer incorrect.",
+    "The central approach is partly correct, but a substantive correction is needed.",
+    "The answer is correct overall with a minor factual or technical imprecision.",
+    "All task-relevant claims, code, calculations, and reasoning are correct under the stated assumptions."
+  ],
+  "helpfulness": [
+    "The response offers no usable path to the requested outcome.",
+    "Some useful content exists, but major repair is required before use.",
+    "The answer offers partial practical value and needs additional guidance.",
+    "The answer is useful with a small avoidable obstacle or unnecessary detail.",
+    "The answer directly supports the requested outcome and is usable as provided."
+  ],
+  "clarity": [
+    "Wording or organization prevents understanding.",
+    "Major ambiguity or poor organization makes interpretation difficult.",
+    "The main idea is understandable but some wording or structure is confusing.",
+    "The answer is easy to follow with one minor wording or organization issue.",
+    "The response is precise, readable, and well organized for its length."
+  ],
+  "instruction_following": [
+    "The response ignores the central task and most explicit constraints.",
+    "It violates a central requirement or several explicit constraints.",
+    "It follows the main task but misses a meaningful secondary constraint.",
+    "It follows the task with a small formatting or scope deviation.",
+    "It satisfies all explicit requirements, including output format, scope, and examples."
+  ],
+  "completeness": [
+    "Almost all required information or steps are absent.",
+    "Several essential components or explanations are missing.",
+    "Most task components are present but a meaningful part is absent.",
+    "All essential components are covered with a small supporting detail missing.",
+    "All requested components and necessary supporting steps are present."
+  ]
+}

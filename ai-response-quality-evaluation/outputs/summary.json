@@ -1,0 +1,31 @@
+{
+  "record_count": 10,
+  "preference_counts": {
+    "A": 4,
+    "B": 5,
+    "Tie": 1
+  },
+  "criterion_means": {
+    "accuracy": {
+      "A": 3.3,
+      "B": 3.6
+    },
+    "helpfulness": {
+      "A": 3.3,
+      "B": 3.6
+    },
+    "clarity": {
+      "A": 5.0,
+      "B": 5.0
+    },
+    "instruction_following": {
+      "A": 3.8,
+      "B": 4.4
+    },
+    "completeness": {
+      "A": 3.8,
+      "B": 4.0
+    }
+  },
+  "review_status": "Draft"
+}
